@@ -1,0 +1,425 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Admission requirements and application process for Kissy Municipal Senior Secondary School.">
+    <title>Admissions | Kissy Municipal Senior Secondary School</title>
+    <link rel="stylesheet" href="/css/styles.css">
+    <link rel="icon" href="/images/favicon.ico" type="image/x-icon">
+    <!-- Firebase SDK -->
+    <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-auth-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-firestore-compat.js"></script>
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <div class="top-bar">
+            <div class="container">
+                <div class="top-left">
+                    📍 Kissy, Freetown, Sierra Leone
+                </div>
+                <div class="top-right">
+                    <a href="tel:+23276123456">📞 +232 76 123 456</a>
+                    <a href="mailto:info@kissymunicipal.edu.sl">✉️ info@kissymunicipal.edu.sl</a>
+                </div>
+            </div>
+        </div>
+        <div class="main-header">
+            <div class="container">
+                <div class="logo">
+                    <div class="logo-icon">🏫</div>
+                    <div class="logo-text">
+                        <h1>Kissy Municipal SSS</h1>
+                        <p>Excellence in Education</p>
+                    </div>
+                </div>
+                <button class="mobile-menu-btn">☰</button>
+                <nav>
+                    <ul>
+                        <li><a href="/">Home</a></li>
+                        <li><a href="/about">About</a></li>
+                        <li><a href="/academics">Academics</a></li>
+                        <li><a href="/admissions" class="active">Admissions</a></li>
+                        <li><a href="/gallery">Gallery</a></li>
+                        <li><a href="/news">News</a></li>
+                        <li><a href="/contact">Contact</a></li>
+                        <li><a href="/student-portal">Student Portal</a></li>
+                    </ul>
+                </nav>
+            </div>
+        </div>
+    </header>
+
+    <!-- Page Banner -->
+    <section class="page-banner">
+        <div class="container">
+            <h1>Admissions</h1>
+            <p>Join our community of learners and future leaders</p>
+            <div class="breadcrumb">
+                <a href="/">Home</a> <span> / Admissions</span>
+            </div>
+        </div>
+    </section>
+
+    <!-- Admissions Content -->
+    <section class="section">
+        <div class="container">
+            <div class="admissions-content">
+                <div class="main-content">
+                    <!-- Requirements Section -->
+                    <div class="requirements-list">
+                        <h3>📋 Admission Requirements</h3>
+                        <ul>
+                            <li>
+                                <span>✓</span>
+                                <div>
+                                    <strong>BECE Results</strong>
+                                    <p>Minimum of 5 credits including English Language and Mathematics in the Basic Education Certificate Examination (BECE)</p>
+                                </div>
+                            </li>
+                            <li>
+                                <span>✓</span>
+                                <div>
+                                    <strong>Age Requirement</strong>
+                                    <p>Applicants must be between 14 and 18 years old at the time of admission</p>
+                                </div>
+                            </li>
+                            <li>
+                                <span>✓</span>
+                                <div>
+                                    <strong>Birth Certificate</strong>
+                                    <p>Original birth certificate or age declaration from a competent authority</p>
+                                </div>
+                            </li>
+                            <li>
+                                <span>✓</span>
+                                <div>
+                                    <strong>Passport Photos</strong>
+                                    <p>Four recent passport-sized photographs (white background)</p>
+                                </div>
+                            </li>
+                            <li>
+                                <span>✓</span>
+                                <div>
+                                    <strong>Transfer Certificate</strong>
+                                    <p>For students transferring from other schools, a letter of transfer/release is required</p>
+                                </div>
+                            </li>
+                            <li>
+                                <span>✓</span>
+                                <div>
+                                    <strong>Medical Certificate</strong>
+                                    <p>Health clearance certificate from a recognized medical facility</p>
+                                </div>
+                            </li>
+                        </ul>
+                    </div>
+
+                    <!-- Application Process -->
+                    <div class="requirements-list">
+                        <h3>📝 Application Process</h3>
+                        <ul>
+                            <li>
+                                <span>1️⃣</span>
+                                <div>
+                                    <strong>Obtain Application Form</strong>
+                                    <p>Collect the admission form from the school office or download from our website. Application fee: Le 50,000</p>
+                                </div>
+                            </li>
+                            <li>
+                                <span>2️⃣</span>
+                                <div>
+                                    <strong>Complete the Form</strong>
+                                    <p>Fill out the application form completely and accurately. Attach all required documents.</p>
+                                </div>
+                            </li>
+                            <li>
+                                <span>3️⃣</span>
+                                <div>
+                                    <strong>Submit Application</strong>
+                                    <p>Submit the completed form and documents to the school's admissions office before the deadline.</p>
+                                </div>
+                            </li>
+                            <li>
+                                <span>4️⃣</span>
+                                <div>
+                                    <strong>Entrance Assessment</strong>
+                                    <p>Qualified applicants will be invited for an entrance assessment in English and Mathematics.</p>
+                                </div>
+                            </li>
+                            <li>
+                                <span>5️⃣</span>
+                                <div>
+                                    <strong>Interview</strong>
+                                    <p>Shortlisted candidates and their parents/guardians will be invited for an interview.</p>
+                                </div>
+                            </li>
+                            <li>
+                                <span>6️⃣</span>
+                                <div>
+                                    <strong>Admission Offer</strong>
+                                    <p>Successful candidates will receive admission letters with enrollment instructions.</p>
+                                </div>
+                            </li>
+                        </ul>
+                    </div>
+
+                    <!-- Fees Structure -->
+                    <div class="requirements-list">
+                        <h3>💰 Fees Structure (2025/2026)</h3>
+                        <ul>
+                            <li>
+                                <span>📌</span>
+                                <div>
+                                    <strong>Tuition Fee</strong>
+                                    <p>Le 500,000 per term (payable before resumption)</p>
+                                </div>
+                            </li>
+                            <li>
+                                <span>📌</span>
+                                <div>
+                                    <strong>Registration Fee</strong>
+                                    <p>Le 100,000 (one-time payment for new students)</p>
+                                </div>
+                            </li>
+                            <li>
+                                <span>📌</span>
+                                <div>
+                                    <strong>Development Levy</strong>
+                                    <p>Le 50,000 per term</p>
+                                </div>
+                            </li>
+                            <li>
+                                <span>📌</span>
+                                <div>
+                                    <strong>Examination Fee</strong>
+                                    <p>Le 75,000 per term</p>
+                                </div>
+                            </li>
+                            <li>
+                                <span>📌</span>
+                                <div>
+                                    <strong>PTA Dues</strong>
+                                    <p>Le 25,000 per year</p>
+                                </div>
+                            </li>
+                        </ul>
+                        <p style="margin-top: 15px; font-size: 0.9rem; color: var(--text-light);">
+                            * Scholarships are available for academically excellent students and those from low-income families. Contact the admissions office for more information.
+                        </p>
+                    </div>
+                </div>
+
+                <div class="sidebar">
+                    <!-- Important Dates -->
+                    <div class="important-dates">
+                        <h3>📅 Important Dates</h3>
+                        <div class="date-item">
+                            <h4>Application Opens</h4>
+                            <p>June 1, 2025</p>
+                        </div>
+                        <div class="date-item">
+                            <h4>Application Deadline</h4>
+                            <p>August 15, 2025</p>
+                        </div>
+                        <div class="date-item">
+                            <h4>Entrance Assessment</h4>
+                            <p>August 22, 2025</p>
+                        </div>
+                        <div class="date-item">
+                            <h4>Interview Dates</h4>
+                            <p>August 25-28, 2025</p>
+                        </div>
+                        <div class="date-item">
+                            <h4>Results Release</h4>
+                            <p>August 30, 2025</p>
+                        </div>
+                        <div class="date-item">
+                            <h4>Resumption</h4>
+                            <p>September 4, 2025</p>
+                        </div>
+                    </div>
+
+                    <!-- Contact Box -->
+                    <div style="background: var(--light-bg); padding: 25px; border-radius: 15px; margin-top: 25px;">
+                        <h3 style="color: var(--primary-color); margin-bottom: 15px;">📞 Admissions Office</h3>
+                        <p style="margin-bottom: 10px; color: var(--text-light);">Have questions about admissions?</p>
+                        <p style="margin-bottom: 5px;"><strong>Phone:</strong> +232 76 123 456</p>
+                        <p style="margin-bottom: 5px;"><strong>Email:</strong> admissions@kissymunicipal.edu.sl</p>
+                        <p style="margin-bottom: 15px;"><strong>Hours:</strong> Mon-Fri, 8AM-4PM</p>
+                        <a href="/contact" class="btn btn-primary" style="display: block; text-align: center;">Contact Us</a>
+                    </div>
+
+                    <!-- Download Box -->
+                    <div style="background: var(--accent-color); color: white; padding: 25px; border-radius: 15px; margin-top: 25px; text-align: center;">
+                        <h3 style="margin-bottom: 15px;">📥 Download Forms</h3>
+                        <p style="margin-bottom: 15px; opacity: 0.9;">Get the application form and other admission documents.</p>
+                        <a href="#" class="btn btn-primary" style="background: white; color: var(--primary-dark);">Download Application Form</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FAQ Section -->
+    <section class="section" style="background-color: var(--light-bg);">
+        <div class="container">
+            <div class="section-header">
+                <h2>Frequently Asked Questions</h2>
+                <p>Common questions about admission to Kissy Municipal SSS</p>
+                <div class="underline"></div>
+            </div>
+            <div class="curriculum-grid">
+                <div class="curriculum-card">
+                    <h3>❓ What is the student-teacher ratio?</h3>
+                    <p style="color: var(--text-light);">Our average class size is 35-40 students, with a student-teacher ratio of approximately 20:1, ensuring personalized attention for each student.</p>
+                </div>
+                <div class="curriculum-card">
+                    <h3>❓ Are there scholarship opportunities?</h3>
+                    <p style="color: var(--text-light);">Yes, we offer merit-based scholarships for top performers and need-based financial aid for students from disadvantaged backgrounds.</p>
+                </div>
+                <div class="curriculum-card">
+                    <h3>❓ What streams are offered?</h3>
+                    <p style="color: var(--text-light);">We offer three main streams: Science, Arts, and Commercial. Students choose their stream at the end of SSS 1.</p>
+                </div>
+                <div class="curriculum-card">
+                    <h3>❓ Is transportation provided?</h3>
+                    <p style="color: var(--text-light);">Currently, we do not provide school transportation. However, our location is easily accessible by public transport.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA Section -->
+    <section class="cta-section">
+        <div class="container">
+            <h2>Ready to Apply?</h2>
+            <p>Take the first step towards a quality education at Kissy Municipal Senior Secondary School.</p>
+            <a href="/contact" class="btn btn-primary">Start Your Application</a>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-about">
+                    <h3>🏫 Kissy Municipal SSS</h3>
+                    <p>Kissy Municipal Senior Secondary School has been a beacon of educational excellence in Sierra Leone, nurturing young minds and shaping future leaders since 1994.</p>
+                    <div class="social-links">
+                        <a href="#" title="Facebook">📘</a>
+                        <a href="#" title="Twitter">🐦</a>
+                        <a href="#" title="Instagram">📷</a>
+                        <a href="#" title="YouTube">🎬</a>
+                    </div>
+                </div>
+                <div class="footer-links">
+                    <h4>Quick Links</h4>
+                    <ul>
+                        <li><a href="/">Home</a></li>
+                        <li><a href="/about">About Us</a></li>
+                        <li><a href="/academics">Academics</a></li>
+                        <li><a href="/admissions">Admissions</a></li>
+                        <li><a href="/gallery">Gallery</a></li>
+                        <li><a href="/contact">Contact</a></li>
+                    </ul>
+                </div>
+                <div class="footer-links">
+                    <h4>Resources</h4>
+                    <ul>
+                        <li><a href="/student-portal">Student Portal</a></li>
+                        <li><a href="#">Parent Portal</a></li>
+                        <li><a href="#">School Calendar</a></li>
+                        <li><a href="#">Library</a></li>
+                        <li><a href="#">Career Services</a></li>
+                    </ul>
+                </div>
+                <div class="footer-contact">
+                    <h4>Contact Us</h4>
+                    <p><span>📍</span> Kissy Road, Freetown, Sierra Leone</p>
+                    <p><span>📞</span> +232 76 123 456</p>
+                    <p><span>✉️</span> info@kissymunicipal.edu.sl</p>
+                    <p><span>⏰</span> Mon - Fri: 8:00 AM - 4:00 PM</p>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2025 Kissy Municipal Senior Secondary School. All Rights Reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="/js/main.js"></script>
+    <script src="/js/firebase-client.js"></script>
+    <script>
+        // Admission Application Form Handler
+        const admissionForm = document.getElementById('admissionForm');
+        if (admissionForm) {
+            admissionForm.addEventListener('submit', async function(e) {
+                e.preventDefault();
+
+                const submitBtn = this.querySelector('button[type="submit"]');
+                const originalText = submitBtn.textContent;
+                submitBtn.textContent = 'Submitting...';
+                submitBtn.disabled = true;
+
+                try {
+                    const formData = {
+                        firstName: document.getElementById('firstName').value,
+                        lastName: document.getElementById('lastName').value,
+                        email: document.getElementById('email').value,
+                        phone: document.getElementById('phone').value,
+                        dateOfBirth: document.getElementById('dateOfBirth').value,
+                        gender: document.getElementById('gender').value,
+                        address: document.getElementById('address').value,
+                        previousSchool: document.getElementById('previousSchool').value,
+                        previousClass: document.getElementById('previousClass').value,
+                        applyingForClass: document.getElementById('applyingForClass').value,
+                        preferredStream: document.getElementById('preferredStream').value,
+                        guardianName: document.getElementById('guardianName').value,
+                        guardianPhone: document.getElementById('guardianPhone').value,
+                        guardianEmail: document.getElementById('guardianEmail')?.value || '',
+                        guardianRelation: document.getElementById('guardianRelation').value
+                    };
+
+                    const result = await submitAdmissionApplication(formData);
+
+                    if (result.success) {
+                        alert(result.message);
+                        this.reset();
+                    }
+                } catch (error) {
+                    alert('Error submitting application: ' + error.message);
+                } finally {
+                    submitBtn.textContent = originalText;
+                    submitBtn.disabled = false;
+                }
+            });
+        }
+
+        // Check Application Status
+        const statusForm = document.getElementById('checkStatusForm');
+        if (statusForm) {
+            statusForm.addEventListener('submit', async function(e) {
+                e.preventDefault();
+
+                const applicationNumber = document.getElementById('applicationNumber').value;
+
+                try {
+                    const result = await checkApplicationStatus(applicationNumber);
+
+                    if (result.found) {
+                        alert(`Application Status:\n\nApplicant: ${result.applicantName}\nClass: ${result.applyingForClass}\nStatus: ${result.status.toUpperCase()}\nSubmitted: ${result.submittedAt?.toLocaleDateString()}`);
+                    } else {
+                        alert('Application not found. Please check your application number.');
+                    }
+                } catch (error) {
+                    alert('Error checking status: ' + error.message);
+                }
+            });
+        }
+    </script>
+</body>
+</html>
+

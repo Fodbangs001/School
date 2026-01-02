@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Admin Login - Kissy Municipal Senior Secondary School">
+    <title>Admin Login | Kissy Municipal Senior Secondary School</title>
+    <link rel="stylesheet" href="/css/styles.css">
+    <link rel="icon" href="/images/favicon.ico" type="image/x-icon">
+    <style>
+        .admin-login-container {
+            max-width: 450px;
+            margin: 80px auto;
+            padding: 40px;
+            background: var(--white);
+            border-radius: 15px;
+            box-shadow: var(--shadow-lg);
+        }
+        .admin-login-header {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+        .admin-login-header .icon {
+            font-size: 4rem;
+            margin-bottom: 15px;
+        }
+        .admin-login-header h1 {
+            color: var(--primary-color);
+            font-size: 1.8rem;
+        }
+        .admin-login-header p {
+            color: var(--text-light);
+            margin-top: 10px;
+        }
+        .form-group {
+            margin-bottom: 20px;
+        }
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 600;
+            color: var(--text-dark);
+        }
+        .form-group input {
+            width: 100%;
+            padding: 12px 15px;
+            border: 2px solid var(--border-color);
+            border-radius: 8px;
+            font-size: 1rem;
+            transition: var(--transition);
+        }
+        .form-group input:focus {
+            outline: none;
+            border-color: var(--primary-color);
+        }
+        .login-btn {
+            width: 100%;
+            padding: 15px;
+            background: var(--primary-color);
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-size: 1.1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+        .login-btn:hover {
+            background: var(--primary-dark);
+        }
+        .login-btn:disabled {
+            background: var(--text-light);
+            cursor: not-allowed;
+        }
+        .error-message {
+            background: #f8d7da;
+            color: #721c24;
+            padding: 12px;
+            border-radius: 8px;
+            margin-bottom: 20px;
+            display: none;
+        }
+        .back-link {
+            text-align: center;
+            margin-top: 20px;
+        }
+        .back-link a {
+            color: var(--primary-color);
+            text-decoration: none;
+        }
+        .back-link a:hover {
+            text-decoration: underline;
+        }
+    </style>
+</head>
+<body>
+    <!-- Simple Header -->
+    <header style="background: var(--primary-color); padding: 15px 0;">
+        <div class="container">
+            <div class="logo" style="display: flex; align-items: center; gap: 15px;">
+                <div class="logo-icon" style="font-size: 2rem;">🏫</div>
+                <div class="logo-text" style="color: white;">
+                    <h1 style="font-size: 1.3rem; margin: 0;">Kissy Municipal SSS</h1>
+                    <p style="font-size: 0.8rem; margin: 0; opacity: 0.9;">Admin Portal</p>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <div class="admin-login-container">
+        <div class="admin-login-header">
+            <div class="icon">🔐</div>
+            <h1>Admin Login</h1>
+            <p>Enter your credentials to access the admin dashboard</p>
+        </div>
+
+        <div class="error-message" id="errorMessage"></div>
+
+        <form id="adminLoginForm">
+            <div class="form-group">
+                <label for="email">Email Address</label>
+                <input type="email" id="email" name="email" placeholder="admin@kissymunicipal.edu.sl" required>
+            </div>
+            <div class="form-group">
+                <label for="password">Password</label>
+                <input type="password" id="password" name="password" placeholder="Enter your password" required>
+            </div>
+            <button type="submit" class="login-btn" id="loginBtn">Login to Admin Panel</button>
+        </form>
+
+        <div class="back-link">
+            <a href="/">← Back to Website</a>
+        </div>
+
+        <div style="text-align: center; margin-top: 30px; padding-top: 20px; border-top: 1px solid #eee;">
+            <p style="color: var(--text-light); font-size: 0.9rem;">First time setup?</p>
+            <a href="/admin/setup" style="color: var(--primary-color); font-weight: 600;">Create Admin Account →</a>
+        </div>
+    </div>
+
+    <script>
+        // Check if already logged in as admin
+        async function checkSession() {
+            try {
+                const response = await fetch('/api/auth/session');
+                if (response.ok) {
+                    const data = await response.json();
+                    if (data.user && data.user.role === 'admin') {
+                        window.location.href = '/admin/dashboard';
+                    }
+                }
+            } catch (error) {
+                console.log('No active session');
+            }
+        }
+
+        checkSession();
+
+        // Admin Login Form Handler
+        document.getElementById('adminLoginForm').addEventListener('submit', async function(e) {
+            e.preventDefault();
+
+            const email = document.getElementById('email').value.trim().toLowerCase();
+            const password = document.getElementById('password').value;
+            const loginBtn = document.getElementById('loginBtn');
+            const errorMessage = document.getElementById('errorMessage');
+
+            loginBtn.textContent = 'Logging in...';
+            loginBtn.disabled = true;
+            errorMessage.style.display = 'none';
+
+            try {
+                const response = await fetch('/api/auth/admin/login', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ email, password })
+                });
+
+                const data = await response.json();
+
+                if (response.ok && data.success) {
+                    // Store admin session info
+                    sessionStorage.setItem('adminEmail', email);
+                    sessionStorage.setItem('adminRole', 'admin');
+
+                    // Redirect to dashboard
+                    window.location.href = '/admin/dashboard';
+                } else {
+                    throw new Error(data.error || 'Login failed');
+                }
+
+            } catch (error) {
+                console.error('Login error:', error);
+                errorMessage.textContent = error.message;
+                errorMessage.style.display = 'block';
+                loginBtn.textContent = 'Login to Admin Panel';
+                loginBtn.disabled = false;
+            }
+        });
+    </script>
+</body>
+</html>
+

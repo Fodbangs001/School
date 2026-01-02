@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Setup Admin Account | Kissy Municipal SSS</title>
+    <link rel="stylesheet" href="/css/styles.css">
+    <style>
+        .setup-container {
+            max-width: 500px;
+            margin: 50px auto;
+            padding: 40px;
+            background: white;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+        }
+        .setup-header {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+        .setup-header .icon {
+            font-size: 4rem;
+            margin-bottom: 15px;
+        }
+        .setup-header h1 {
+            color: var(--primary-color);
+            font-size: 1.8rem;
+        }
+        .setup-header p {
+            color: var(--text-light);
+            margin-top: 10px;
+        }
+        .form-group {
+            margin-bottom: 20px;
+        }
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 600;
+            color: var(--text-dark);
+        }
+        .form-group input {
+            width: 100%;
+            padding: 12px 15px;
+            border: 2px solid var(--border-color);
+            border-radius: 8px;
+            font-size: 1rem;
+        }
+        .form-group input:focus {
+            outline: none;
+            border-color: var(--primary-color);
+        }
+        .setup-btn {
+            width: 100%;
+            padding: 15px;
+            background: var(--primary-color);
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-size: 1.1rem;
+            font-weight: 600;
+            cursor: pointer;
+        }
+        .setup-btn:hover {
+            background: var(--primary-dark);
+        }
+        .setup-btn:disabled {
+            background: #ccc;
+            cursor: not-allowed;
+        }
+        .message {
+            padding: 15px;
+            border-radius: 8px;
+            margin-bottom: 20px;
+            display: none;
+        }
+        .message.success {
+            background: #d4edda;
+            color: #155724;
+            border: 1px solid #c3e6cb;
+        }
+        .message.error {
+            background: #f8d7da;
+            color: #721c24;
+            border: 1px solid #f5c6cb;
+        }
+        .warning-box {
+            background: #fff3cd;
+            color: #856404;
+            padding: 15px;
+            border-radius: 8px;
+            margin-bottom: 20px;
+            border: 1px solid #ffeeba;
+        }
+        .credentials-box {
+            background: #e8f5e9;
+            border: 1px solid #4caf50;
+            border-radius: 8px;
+            padding: 20px;
+            margin-top: 20px;
+        }
+        .credentials-box h3 {
+            color: #2e7d32;
+            margin-bottom: 15px;
+        }
+        .credentials-box p {
+            margin: 8px 0;
+            font-family: monospace;
+            font-size: 1rem;
+        }
+        .go-to-login {
+            display: block;
+            text-align: center;
+            margin-top: 20px;
+            padding: 12px;
+            background: #28a745;
+            color: white;
+            text-decoration: none;
+            border-radius: 8px;
+            font-weight: 600;
+        }
+    </style>
+</head>
+<body style="background: #f5f7fa; min-height: 100vh; padding: 20px;">
+    <div class="setup-container">
+        <div class="setup-header">
+            <div class="icon">🔧</div>
+            <h1>Admin Setup</h1>
+            <p>Create the initial admin account for Kissy Municipal SSS</p>
+        </div>
+
+        <div class="warning-box">
+            ⚠️ <strong>First Time Setup Only!</strong><br>
+            Use this page to create the initial admin account. After setup, delete this file for security.
+        </div>
+
+        <div class="message" id="message"></div>
+
+        <form id="setupForm">
+            <div class="form-group">
+                <label for="adminEmail">Admin Email *</label>
+                <input type="email" id="adminEmail" value="admin@kissymunicipal.edu.sl" required>
+            </div>
+
+            <div class="form-group">
+                <label for="adminPassword">Admin Password *</label>
+                <input type="password" id="adminPassword" placeholder="Min 6 characters" required>
+            </div>
+
+            <div class="form-group">
+                <label for="confirmPassword">Confirm Password *</label>
+                <input type="password" id="confirmPassword" placeholder="Confirm password" required>
+            </div>
+
+            <div class="form-group">
+                <label for="adminName">Admin Name *</label>
+                <input type="text" id="adminName" value="System Administrator" required>
+            </div>
+
+            <button type="submit" class="setup-btn" id="setupBtn">Create Admin Account</button>
+        </form>
+
+        <div id="successSection" style="display: none;">
+            <div class="credentials-box">
+                <h3>✅ Admin Account Created!</h3>
+                <p><strong>Email:</strong> <span id="createdEmail"></span></p>
+                <p><strong>Role:</strong> Administrator</p>
+            </div>
+            <a href="/admin/login" class="go-to-login">Go to Admin Login →</a>
+        </div>
+    </div>
+
+    <script>
+        document.getElementById('setupForm').addEventListener('submit', async function(e) {
+            e.preventDefault();
+
+            const email = document.getElementById('adminEmail').value.trim().toLowerCase();
+            const password = document.getElementById('adminPassword').value;
+            const confirmPassword = document.getElementById('confirmPassword').value;
+            const name = document.getElementById('adminName').value.trim();
+            const setupBtn = document.getElementById('setupBtn');
+            const message = document.getElementById('message');
+
+            // Validate
+            if (password !== confirmPassword) {
+                message.className = 'message error';
+                message.textContent = 'Passwords do not match!';
+                message.style.display = 'block';
+                return;
+            }
+
+            if (password.length < 6) {
+                message.className = 'message error';
+                message.textContent = 'Password must be at least 6 characters!';
+                message.style.display = 'block';
+                return;
+            }
+
+            setupBtn.disabled = true;
+            setupBtn.textContent = 'Creating Admin Account...';
+            message.style.display = 'none';
+
+            try {
+                const response = await fetch('/api/auth/admin/setup', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ email, password, name })
+                });
+
+                const data = await response.json();
+
+                if (response.ok && data.success) {
+                    // Show success
+                    document.getElementById('setupForm').style.display = 'none';
+                    document.getElementById('createdEmail').textContent = email;
+                    document.getElementById('successSection').style.display = 'block';
+                } else {
+                    throw new Error(data.error || 'Failed to create admin account');
+                }
+
+            } catch (error) {
+                console.error('Setup error:', error);
+                message.className = 'message error';
+                message.textContent = 'Error: ' + error.message;
+                message.style.display = 'block';
+                setupBtn.disabled = false;
+                setupBtn.textContent = 'Create Admin Account';
+            }
+        });
+    </script>
+</body>
+</html>
+

@@ -1,0 +1,298 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Contact Kissy Municipal Senior Secondary School - Get in touch with us for inquiries, admissions, and more.">
+    <title>Contact Us | Kissy Municipal Senior Secondary School</title>
+    <link rel="stylesheet" href="/css/styles.css">
+    <link rel="icon" href="/images/favicon.ico" type="image/x-icon">
+    <!-- Firebase SDK -->
+    <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-auth-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-firestore-compat.js"></script>
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <div class="top-bar">
+            <div class="container">
+                <div class="top-left">
+                    📍 Kissy, Freetown, Sierra Leone
+                </div>
+                <div class="top-right">
+                    <a href="tel:+23276123456">📞 +232 76 123 456</a>
+                    <a href="mailto:info@kissymunicipal.edu.sl">✉️ info@kissymunicipal.edu.sl</a>
+                </div>
+            </div>
+        </div>
+        <div class="main-header">
+            <div class="container">
+                <div class="logo">
+                    <div class="logo-icon">🏫</div>
+                    <div class="logo-text">
+                        <h1>Kissy Municipal SSS</h1>
+                        <p>Excellence in Education</p>
+                    </div>
+                </div>
+                <button class="mobile-menu-btn">☰</button>
+                <nav>
+                    <ul>
+                        <li><a href="/">Home</a></li>
+                        <li><a href="/about">About</a></li>
+                        <li><a href="/academics">Academics</a></li>
+                        <li><a href="/admissions">Admissions</a></li>
+                        <li><a href="/gallery">Gallery</a></li>
+                        <li><a href="/news">News</a></li>
+                        <li><a href="/contact" class="active">Contact</a></li>
+                        <li><a href="/student-portal">Student Portal</a></li>
+                    </ul>
+                </nav>
+            </div>
+        </div>
+    </header>
+
+    <!-- Page Banner -->
+    <section class="page-banner">
+        <div class="container">
+            <h1>Contact Us</h1>
+            <p>We'd love to hear from you</p>
+            <div class="breadcrumb">
+                <a href="/">Home</a> <span> / Contact</span>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section class="section">
+        <div class="container">
+            <div class="contact-grid">
+                <div class="contact-info">
+                    <h3>Get in Touch</h3>
+                    <div class="contact-item">
+                        <div class="contact-icon">📍</div>
+                        <div class="contact-details">
+                            <h4>Our Location</h4>
+                            <p>Kissy Road, Freetown<br>Western Area, Sierra Leone</p>
+                        </div>
+                    </div>
+                    <div class="contact-item">
+                        <div class="contact-icon">📞</div>
+                        <div class="contact-details">
+                            <h4>Phone Numbers</h4>
+                            <p>Main: +232 76 123 456<br>Admissions: +232 76 789 012</p>
+                        </div>
+                    </div>
+                    <div class="contact-item">
+                        <div class="contact-icon">✉️</div>
+                        <div class="contact-details">
+                            <h4>Email Addresses</h4>
+                            <p>General: info@kissymunicipal.edu.sl<br>Admissions: admissions@kissymunicipal.edu.sl</p>
+                        </div>
+                    </div>
+                    <div class="contact-item">
+                        <div class="contact-icon">⏰</div>
+                        <div class="contact-details">
+                            <h4>Office Hours</h4>
+                            <p>Monday - Friday: 8:00 AM - 4:00 PM<br>Saturday: 9:00 AM - 12:00 PM</p>
+                        </div>
+                    </div>
+
+                    <!-- Map Placeholder -->
+                    <div style="margin-top: 30px; background: var(--border-color); border-radius: 15px; height: 200px; display: flex; align-items: center; justify-content: center;">
+                        <div style="text-align: center; color: var(--text-light);">
+                            <span style="font-size: 3rem;">🗺️</span>
+                            <p style="margin-top: 10px;">Map Location<br><small>Kissy Road, Freetown, Sierra Leone</small></p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="contact-form">
+                    <h3>Send Us a Message</h3>
+                    <form>
+                        <div class="form-group">
+                            <label for="name">Full Name *</label>
+                            <input type="text" id="name" name="name" placeholder="Enter your full name" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="email">Email Address *</label>
+                            <input type="email" id="email" name="email" placeholder="Enter your email address" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="phone">Phone Number</label>
+                            <input type="tel" id="phone" name="phone" placeholder="Enter your phone number">
+                        </div>
+                        <div class="form-group">
+                            <label for="subject">Subject *</label>
+                            <select id="subject" name="subject" required>
+                                <option value="">Select a subject</option>
+                                <option value="general">General Inquiry</option>
+                                <option value="admissions">Admissions</option>
+                                <option value="academics">Academics</option>
+                                <option value="fees">Fees & Payments</option>
+                                <option value="events">Events & Activities</option>
+                                <option value="other">Other</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="message">Your Message *</label>
+                            <textarea id="message" name="message" placeholder="Enter your message here..." required></textarea>
+                        </div>
+                        <button type="submit" class="btn btn-primary" style="width: 100%;">Send Message</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Department Contacts -->
+    <section class="section" style="background-color: var(--light-bg);">
+        <div class="container">
+            <div class="section-header">
+                <h2>Department Contacts</h2>
+                <p>Reach out to specific departments for faster assistance</p>
+                <div class="underline"></div>
+            </div>
+            <div class="programs-grid">
+                <div class="program-card">
+                    <div class="program-icon">👨‍💼</div>
+                    <div class="program-content">
+                        <h3>Principal's Office</h3>
+                        <p>📞 +232 76 111 111</p>
+                        <p>✉️ principal@kissymunicipal.edu.sl</p>
+                    </div>
+                </div>
+                <div class="program-card">
+                    <div class="program-icon">📋</div>
+                    <div class="program-content">
+                        <h3>Admissions Office</h3>
+                        <p>📞 +232 76 222 222</p>
+                        <p>✉️ admissions@kissymunicipal.edu.sl</p>
+                    </div>
+                </div>
+                <div class="program-card">
+                    <div class="program-icon">📚</div>
+                    <div class="program-content">
+                        <h3>Academic Affairs</h3>
+                        <p>📞 +232 76 333 333</p>
+                        <p>✉️ academics@kissymunicipal.edu.sl</p>
+                    </div>
+                </div>
+                <div class="program-card">
+                    <div class="program-icon">💰</div>
+                    <div class="program-content">
+                        <h3>Accounts Department</h3>
+                        <p>📞 +232 76 444 444</p>
+                        <p>✉️ accounts@kissymunicipal.edu.sl</p>
+                    </div>
+                </div>
+                <div class="program-card">
+                    <div class="program-icon">👥</div>
+                    <div class="program-content">
+                        <h3>Student Affairs</h3>
+                        <p>📞 +232 76 555 555</p>
+                        <p>✉️ students@kissymunicipal.edu.sl</p>
+                    </div>
+                </div>
+                <div class="program-card">
+                    <div class="program-icon">🤝</div>
+                    <div class="program-content">
+                        <h3>PTA Office</h3>
+                        <p>📞 +232 76 666 666</p>
+                        <p>✉️ pta@kissymunicipal.edu.sl</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-about">
+                    <h3>🏫 Kissy Municipal SSS</h3>
+                    <p>Kissy Municipal Senior Secondary School has been a beacon of educational excellence in Sierra Leone, nurturing young minds and shaping future leaders since 1994.</p>
+                    <div class="social-links">
+                        <a href="#" title="Facebook">📘</a>
+                        <a href="#" title="Twitter">🐦</a>
+                        <a href="#" title="Instagram">📷</a>
+                        <a href="#" title="YouTube">🎬</a>
+                    </div>
+                </div>
+                <div class="footer-links">
+                    <h4>Quick Links</h4>
+                    <ul>
+                        <li><a href="/">Home</a></li>
+                        <li><a href="/about">About Us</a></li>
+                        <li><a href="/academics">Academics</a></li>
+                        <li><a href="/admissions">Admissions</a></li>
+                        <li><a href="/gallery">Gallery</a></li>
+                        <li><a href="/contact">Contact</a></li>
+                    </ul>
+                </div>
+                <div class="footer-links">
+                    <h4>Resources</h4>
+                    <ul>
+                        <li><a href="/student-portal">Student Portal</a></li>
+                        <li><a href="#">Parent Portal</a></li>
+                        <li><a href="#">School Calendar</a></li>
+                        <li><a href="#">Library</a></li>
+                        <li><a href="#">Career Services</a></li>
+                    </ul>
+                </div>
+                <div class="footer-contact">
+                    <h4>Contact Us</h4>
+                    <p><span>📍</span> Kissy Road, Freetown, Sierra Leone</p>
+                    <p><span>📞</span> +232 76 123 456</p>
+                    <p><span>✉️</span> info@kissymunicipal.edu.sl</p>
+                    <p><span>⏰</span> Mon - Fri: 8:00 AM - 4:00 PM</p>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2025 Kissy Municipal Senior Secondary School. All Rights Reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="/js/main.js"></script>
+    <script src="/js/firebase-client.js"></script>
+    <script>
+        // Contact Form Handler
+        const contactForm = document.getElementById('contactForm');
+        if (contactForm) {
+            contactForm.addEventListener('submit', async function(e) {
+                e.preventDefault();
+
+                const submitBtn = this.querySelector('button[type="submit"]');
+                const originalText = submitBtn.textContent;
+                submitBtn.textContent = 'Sending...';
+                submitBtn.disabled = true;
+
+                try {
+                    const formData = {
+                        name: document.getElementById('name').value,
+                        email: document.getElementById('email').value,
+                        phone: document.getElementById('phone')?.value || '',
+                        subject: document.getElementById('subject').value,
+                        message: document.getElementById('message').value
+                    };
+
+                    const result = await submitContactForm(formData);
+
+                    if (result.success) {
+                        alert(result.message);
+                        this.reset();
+                    }
+                } catch (error) {
+                    alert('Error sending message: ' + error.message);
+                } finally {
+                    submitBtn.textContent = originalText;
+                    submitBtn.disabled = false;
+                }
+            });
+        }
+    </script>
+</body>
+</html>
+

@@ -1,0 +1,383 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Student Portal - Kissy Municipal Senior Secondary School. Access your grades, assignments, and school resources.">
+    <title>Student Portal | Kissy Municipal Senior Secondary School</title>
+    <link rel="stylesheet" href="/css/styles.css">
+    <link rel="icon" href="/images/favicon.ico" type="image/x-icon">
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <div class="top-bar">
+            <div class="container">
+                <div class="top-left">
+                    📍 Kissy, Freetown, Sierra Leone
+                </div>
+                <div class="top-right">
+                    <a href="tel:+23276123456">📞 +232 76 123 456</a>
+                    <a href="mailto:info@kissymunicipal.edu.sl">✉️ info@kissymunicipal.edu.sl</a>
+                </div>
+            </div>
+        </div>
+        <div class="main-header">
+            <div class="container">
+                <div class="logo">
+                    <div class="logo-icon">🏫</div>
+                    <div class="logo-text">
+                        <h1>Kissy Municipal SSS</h1>
+                        <p>Excellence in Education</p>
+                    </div>
+                </div>
+                <button class="mobile-menu-btn">☰</button>
+                <nav>
+                    <ul>
+                        <li><a href="/">Home</a></li>
+                        <li><a href="/about">About</a></li>
+                        <li><a href="/academics">Academics</a></li>
+                        <li><a href="/admissions">Admissions</a></li>
+                        <li><a href="/gallery">Gallery</a></li>
+                        <li><a href="/news">News</a></li>
+                        <li><a href="/contact">Contact</a></li>
+                        <li><a href="/student-portal" class="active">Student Portal</a></li>
+                    </ul>
+                </nav>
+            </div>
+        </div>
+    </header>
+
+    <!-- Page Banner -->
+    <section class="page-banner">
+        <div class="container">
+            <h1>Student Portal</h1>
+            <p>Access your academic information and school resources</p>
+            <div class="breadcrumb">
+                <a href="/">Home</a> <span> / Student Portal</span>
+            </div>
+        </div>
+    </section>
+
+    <!-- Student Portal Login Section -->
+    <section class="section">
+        <div class="container">
+            <div class="section-header">
+                <h2>Welcome to the Student Portal</h2>
+                <p>Log in to access your academic records, assignments, and more</p>
+                <div class="underline"></div>
+                <div style="margin-top: 15px; display: inline-flex; align-items: center; gap: 8px; background-color: #d4edda; color: #155724; padding: 10px 20px; border-radius: 25px; font-weight: 600;">
+                    <span style="display: inline-block; width: 12px; height: 12px; background-color: #28a745; border-radius: 50%; animation: pulse 2s infinite;"></span>
+                    Portal Status: Online
+                </div>
+                <style>
+                    @keyframes pulse {
+                        0% { opacity: 1; }
+                        50% { opacity: 0.5; }
+                        100% { opacity: 1; }
+                    }
+                </style>
+            </div>
+
+            <div class="about-full-grid" style="gap: 40px; align-items: start;">
+                <!-- Login Form -->
+                <div class="curriculum-card" style="max-width: 500px; margin: 0 auto;">
+                    <h3>🔐 Student Login</h3>
+                    <form id="studentLoginForm" style="margin-top: 20px;">
+                        <div style="margin-bottom: 20px;">
+                            <label for="studentId" style="display: block; margin-bottom: 8px; font-weight: 600; color: var(--text-dark);">Student ID</label>
+                            <input type="text" id="studentId" name="studentId" placeholder="Enter your Student ID" required
+                                style="width: 100%; padding: 12px 15px; border: 2px solid var(--border-color); border-radius: 8px; font-size: 1rem; transition: var(--transition);">
+                        </div>
+                        <div style="margin-bottom: 20px;">
+                            <label for="password" style="display: block; margin-bottom: 8px; font-weight: 600; color: var(--text-dark);">Password</label>
+                            <input type="password" id="password" name="password" placeholder="Enter your password" required
+                                style="width: 100%; padding: 12px 15px; border: 2px solid var(--border-color); border-radius: 8px; font-size: 1rem; transition: var(--transition);">
+                        </div>
+                        <div style="margin-bottom: 20px; display: flex; justify-content: space-between; align-items: center;">
+                            <label style="display: flex; align-items: center; gap: 8px; cursor: pointer;">
+                                <input type="checkbox" name="remember"> Remember me
+                            </label>
+                            <a href="#" onclick="showForgotPasswordModal(); return false;" style="color: var(--primary-color); font-size: 0.9rem;">Forgot Password?</a>
+                        </div>
+                        <button type="submit" class="btn btn-primary" style="width: 100%; padding: 15px;">Login to Portal</button>
+                    </form>
+                    <p style="margin-top: 20px; text-align: center; color: var(--text-light); font-size: 0.9rem;">
+                        New student? Contact the school administration for your login credentials.
+                    </p>
+                </div>
+
+                <!-- Portal Features -->
+                <div>
+                    <h3 style="color: var(--primary-color); margin-bottom: 20px;">Portal Features</h3>
+                    <div class="programs-grid" style="grid-template-columns: 1fr;">
+                        <div class="program-card">
+                            <div class="program-icon">📊</div>
+                            <div class="program-content">
+                                <h3>View Grades</h3>
+                                <p>Check your current grades, test scores, and academic progress.</p>
+                            </div>
+                        </div>
+                        <div class="program-card">
+                            <div class="program-icon">📝</div>
+                            <div class="program-content">
+                                <h3>Assignments</h3>
+                                <p>Access homework assignments, submit work online, and track deadlines.</p>
+                            </div>
+                        </div>
+                        <div class="program-card">
+                            <div class="program-icon">📅</div>
+                            <div class="program-content">
+                                <h3>Class Schedule</h3>
+                                <p>View your daily and weekly class timetable.</p>
+                            </div>
+                        </div>
+                        <div class="program-card">
+                            <div class="program-icon">📢</div>
+                            <div class="program-content">
+                                <h3>Announcements</h3>
+                                <p>Stay updated with school news and important notices.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Help Section -->
+    <section class="section" style="background-color: var(--light-bg);">
+        <div class="container">
+            <div class="section-header">
+                <h2>Need Help?</h2>
+                <p>Contact our IT support team for portal assistance</p>
+                <div class="underline"></div>
+            </div>
+            <div class="curriculum-grid" style="max-width: 800px; margin: 0 auto;">
+                <div class="curriculum-card" style="text-align: center;">
+                    <h3>📧 Email Support</h3>
+                    <p style="color: var(--text-light); margin-top: 10px;">itsupport@kissymunicipal.edu.sl</p>
+                </div>
+                <div class="curriculum-card" style="text-align: center;">
+                    <h3>📞 Phone Support</h3>
+                    <p style="color: var(--text-light); margin-top: 10px;">+232 76 123 457</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-about">
+                    <h3>🏫 Kissy Municipal SSS</h3>
+                    <p>Kissy Municipal Senior Secondary School has been a beacon of educational excellence in Sierra Leone, nurturing young minds and shaping future leaders since 1994.</p>
+                    <div class="social-links">
+                        <a href="#" title="Facebook">📘</a>
+                        <a href="#" title="Twitter">🐦</a>
+                        <a href="#" title="Instagram">📷</a>
+                        <a href="#" title="YouTube">🎬</a>
+                    </div>
+                </div>
+                <div class="footer-links">
+                    <h4>Quick Links</h4>
+                    <ul>
+                        <li><a href="/">Home</a></li>
+                        <li><a href="/about">About Us</a></li>
+                        <li><a href="/academics">Academics</a></li>
+                        <li><a href="/admissions">Admissions</a></li>
+                        <li><a href="/gallery">Gallery</a></li>
+                        <li><a href="/contact">Contact</a></li>
+                    </ul>
+                </div>
+                <div class="footer-links">
+                    <h4>Resources</h4>
+                    <ul>
+                        <li><a href="/student-portal">Student Portal</a></li>
+                        <li><a href="#">Parent Portal</a></li>
+                        <li><a href="#">School Calendar</a></li>
+                        <li><a href="#">Library</a></li>
+                        <li><a href="#">Career Services</a></li>
+                    </ul>
+                </div>
+                <div class="footer-contact">
+                    <h4>Contact Us</h4>
+                    <p><span>📍</span> Kissy Road, Freetown, Sierra Leone</p>
+                    <p><span>📞</span> +232 76 123 456</p>
+                    <p><span>✉️</span> info@kissymunicipal.edu.sl</p>
+                    <p><span>⏰</span> Mon - Fri: 8:00 AM - 4:00 PM</p>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2026 Kissy Municipal Senior Secondary School. All Rights Reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Forgot Password Modal -->
+    <div id="forgotPasswordModal" style="display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.5); z-index: 1000; justify-content: center; align-items: center;">
+        <div style="background: white; padding: 30px; border-radius: 15px; max-width: 450px; width: 90%; box-shadow: 0 10px 30px rgba(0,0,0,0.2);">
+            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px;">
+                <h3 style="color: var(--primary-color); margin: 0;">🔑 Reset Password</h3>
+                <button onclick="closeForgotPasswordModal()" style="background: none; border: none; font-size: 1.5rem; cursor: pointer; color: #999;">&times;</button>
+            </div>
+
+            <div id="resetFormContainer">
+                <p style="color: var(--text-light); margin-bottom: 20px;">
+                    Enter your Student ID or Email address and we'll send you a password reset link.
+                </p>
+
+                <form id="forgotPasswordForm">
+                    <div style="margin-bottom: 20px;">
+                        <label style="display: block; margin-bottom: 8px; font-weight: 600;">Student ID or Email</label>
+                        <input type="text" id="resetIdentifier" placeholder="Enter Student ID (e.g., STU20260001) or Email" required
+                            style="width: 100%; padding: 12px 15px; border: 2px solid var(--border-color); border-radius: 8px; font-size: 1rem;">
+                    </div>
+                    <button type="submit" class="btn btn-primary" style="width: 100%; padding: 12px;" id="resetBtn">
+                        Send Reset Link
+                    </button>
+                </form>
+            </div>
+
+            <div id="resetSuccessContainer" style="display: none; text-align: center;">
+                <div style="font-size: 4rem; margin-bottom: 15px;">✅</div>
+                <h4 style="color: #28a745; margin-bottom: 10px;">Reset Link Sent!</h4>
+                <p style="color: var(--text-light);">
+                    Check your email for the password reset link. It may take a few minutes to arrive.
+                </p>
+                <button onclick="closeForgotPasswordModal()" class="btn btn-primary" style="margin-top: 20px; padding: 10px 30px;">
+                    Close
+                </button>
+            </div>
+
+            <div id="resetErrorContainer" style="display: none; background: #f8d7da; color: #721c24; padding: 12px; border-radius: 8px; margin-top: 15px;">
+            </div>
+        </div>
+    </div>
+
+    <script src="/js/main.js"></script>
+    <script>
+        // Forgot Password Modal Functions
+        function showForgotPasswordModal() {
+            document.getElementById('forgotPasswordModal').style.display = 'flex';
+            document.getElementById('resetFormContainer').style.display = 'block';
+            document.getElementById('resetSuccessContainer').style.display = 'none';
+            document.getElementById('resetErrorContainer').style.display = 'none';
+            document.getElementById('resetIdentifier').value = '';
+        }
+
+        function closeForgotPasswordModal() {
+            document.getElementById('forgotPasswordModal').style.display = 'none';
+        }
+
+        // Forgot Password Form Handler
+        document.getElementById('forgotPasswordForm').addEventListener('submit', async function(e) {
+            e.preventDefault();
+
+            const identifier = document.getElementById('resetIdentifier').value.trim();
+            const resetBtn = document.getElementById('resetBtn');
+            const errorContainer = document.getElementById('resetErrorContainer');
+
+            resetBtn.textContent = 'Processing...';
+            resetBtn.disabled = true;
+            errorContainer.style.display = 'none';
+
+            try {
+                // For password reset, user needs to contact admin
+                // Show message to contact administration
+                document.getElementById('resetFormContainer').style.display = 'none';
+                document.getElementById('resetSuccessContainer').innerHTML = `
+                    <div style="font-size: 4rem; margin-bottom: 15px;">📧</div>
+                    <h4 style="color: #28a745; margin-bottom: 10px;">Password Reset Request</h4>
+                    <p style="color: var(--text-light);">
+                        Please contact the school administration to reset your password.<br><br>
+                        <strong>Email:</strong> admin@kissymunicipal.edu.sl<br>
+                        <strong>Phone:</strong> +232 76 123 456
+                    </p>
+                    <button onclick="closeForgotPasswordModal()" class="btn btn-primary" style="margin-top: 20px; padding: 10px 30px;">
+                        Close
+                    </button>
+                `;
+                document.getElementById('resetSuccessContainer').style.display = 'block';
+
+            } catch (error) {
+                console.error('Password reset error:', error);
+                errorContainer.textContent = error.message || 'An error occurred. Please try again.';
+                errorContainer.style.display = 'block';
+            } finally {
+                resetBtn.textContent = 'Send Reset Link';
+                resetBtn.disabled = false;
+            }
+        });
+
+        // Close modal when clicking outside
+        document.getElementById('forgotPasswordModal').addEventListener('click', function(e) {
+            if (e.target === this) {
+                closeForgotPasswordModal();
+            }
+        });
+
+        // Student Portal Login Handler
+        document.getElementById('studentLoginForm').addEventListener('submit', async function(e) {
+            e.preventDefault();
+
+            const studentId = document.getElementById('studentId').value.trim().toUpperCase();
+            const password = document.getElementById('password').value;
+            const submitBtn = this.querySelector('button[type="submit"]');
+
+            // Show loading state
+            const originalText = submitBtn.textContent;
+            submitBtn.textContent = 'Logging in...';
+            submitBtn.disabled = true;
+
+            try {
+                const response = await fetch('/api/auth/student/login', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ studentId, password })
+                });
+
+                const data = await response.json();
+
+                if (response.ok && data.success) {
+                    // Store session info
+                    sessionStorage.setItem('studentId', data.user.referenceId);
+                    sessionStorage.setItem('studentName', `${data.user.firstName} ${data.user.lastName}`);
+
+                    // Redirect to dashboard
+                    alert('Login successful! Welcome to the Student Portal.');
+                    window.location.href = '/student-dashboard';
+                } else {
+                    throw new Error(data.error || 'Login failed');
+                }
+            } catch (error) {
+                alert('Login failed: ' + error.message);
+            } finally {
+                submitBtn.textContent = originalText;
+                submitBtn.disabled = false;
+            }
+        });
+
+        // Check if user is already logged in
+        async function checkSession() {
+            try {
+                const response = await fetch('/api/auth/session');
+                if (response.ok) {
+                    const data = await response.json();
+                    if (data.user && data.user.role === 'student') {
+                        console.log('Student already logged in:', data.user.referenceId);
+                        // Optionally redirect to dashboard
+                        // window.location.href = '/student-dashboard';
+                    }
+                }
+            } catch (error) {
+                console.log('No active session');
+            }
+        }
+
+        checkSession();
+    </script>
+</body>
+</html>
+
