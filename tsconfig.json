@@ -8,5 +8,6 @@
     "skipLibCheck": true,
     "outDir": "dist"
   },
-  "include": ["src"]
+  "include": ["src/index.ts", "src/config/**/*", "src/routes/auth.ts", "src/routes/api.ts", "src/routes/students.ts", "src/models/**/*"],
+  "exclude": ["src/scripts/**/*", "src/services/**/*", "src/routes/auth-hybrid.ts", "src/routes/auth-simple.ts"]
 }

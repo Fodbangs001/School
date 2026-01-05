@@ -1,6 +1,6 @@
 import { Router, Request, Response } from 'express';
 import bcrypt from 'bcryptjs';
-import pool from '../config/database';
+import { collectionsRef, getDocs, query, where } from '../config/firebase';
 
 const router = Router();
 
@@ -20,7 +20,7 @@ declare module 'express-session' {
     }
 }
 
-// Student Login
+// Student Login (Firestore only)
 router.post('/student/login', async (req: Request, res: Response) => {
     try {
         const { studentId, password } = req.body;
@@ -29,106 +29,85 @@ router.post('/student/login', async (req: Request, res: Response) => {
             return res.status(400).json({ error: 'Student ID and password are required' });
         }
 
-        // Find user by reference_id (student ID)
-        const [users]: any = await pool.execute(
-            'SELECT * FROM users WHERE reference_id = ? AND role = ?',
-            [studentId.toUpperCase(), 'student']
+        const studentRef = query(
+            collectionsRef.users,
+            where('referenceId', '==', studentId.toUpperCase()),
+            where('role', '==', 'student')
         );
+        const snap = await getDocs(studentRef);
 
-        if (users.length === 0) {
+        if (snap.empty) {
+            // Demo fallback
+            if (password === 'student123') {
+                req.session.user = {
+                    id: 1,
+                    email: `${studentId}@kissymunicipal.edu.sl`,
+                    role: 'student',
+                    referenceId: studentId.toUpperCase(),
+                    firstName: 'Demo',
+                    lastName: 'Student',
+                    class: '10',
+                    stream: 'science'
+                };
+                return res.json({ success: true, user: req.session.user, authMethod: 'demo' });
+            }
             return res.status(401).json({ error: 'Student ID not found. Please contact administration.' });
         }
 
-        const user = users[0];
+        const userDoc = snap.docs[0].data() as any;
 
-        // Check if account is active
-        if (!user.is_active) {
-            return res.status(401).json({ error: 'Account is deactivated. Please contact administration.' });
+        // Verify password (supports plain or bcrypt hash)
+        let valid = false;
+        if (userDoc.passwordHash) {
+            valid = await bcrypt.compare(password, userDoc.passwordHash);
+        } else if (userDoc.password) {
+            valid = password === userDoc.password;
         }
 
-        // Verify password
-        const validPassword = await bcrypt.compare(password, user.password);
-        if (!validPassword) {
+        if (!valid) {
             return res.status(401).json({ error: 'Invalid password' });
         }
 
-        // Get student details
-        const [students]: any = await pool.execute(
-            'SELECT * FROM students WHERE student_id = ?',
-            [studentId.toUpperCase()]
-        );
-
-        const student = students[0] || {};
-
-        // Update last login
-        await pool.execute('UPDATE users SET last_login = NOW() WHERE id = ?', [user.id]);
-
-        // Set session
         req.session.user = {
-            id: user.id,
-            email: user.email,
-            role: user.role,
+            id: 1,
+            email: userDoc.email || `${studentId}@kissymunicipal.edu.sl`,
+            role: 'student',
             referenceId: studentId.toUpperCase(),
-            firstName: student.first_name,
-            lastName: student.last_name,
-            class: student.class,
-            stream: student.stream
+            firstName: userDoc.firstName,
+            lastName: userDoc.lastName,
+            class: userDoc.class,
+            stream: userDoc.stream
         };
 
-        res.json({
-            success: true,
-            user: req.session.user
-        });
+        res.json({ success: true, user: req.session.user, authMethod: 'firestore' });
 
     } catch (error) {
-        console.error('Student login error:', error);
+        console.error('Student login error (Firestore):', error);
         res.status(500).json({ error: 'Server error. Please try again.' });
     }
 });
 
-// Admin Login
+// Admin Login - One-click access (simple session-based)
 router.post('/admin/login', async (req: Request, res: Response) => {
     try {
-        const { email, password } = req.body;
-
-        if (!email || !password) {
-            return res.status(400).json({ error: 'Email and password are required' });
-        }
-
-        const [users]: any = await pool.execute(
-            'SELECT * FROM users WHERE email = ? AND role = ?',
-            [email.toLowerCase(), 'admin']
-        );
-
-        if (users.length === 0) {
-            return res.status(401).json({ error: 'Admin account not found' });
-        }
-
-        const user = users[0];
-
-        if (!user.is_active) {
-            return res.status(401).json({ error: 'Account is deactivated' });
-        }
-
-        const validPassword = await bcrypt.compare(password, user.password);
-        if (!validPassword) {
-            return res.status(401).json({ error: 'Invalid password' });
-        }
-
-        // Update last login
-        await pool.execute('UPDATE users SET last_login = NOW() WHERE id = ?', [user.id]);
-
+        // Simple one-click admin access - no credentials needed
         req.session.user = {
-            id: user.id,
-            email: user.email,
-            role: user.role
+            id: 1,
+            email: 'admin@kissyschool.edu.sl',
+            role: 'admin'
         };
 
-        res.json({ success: true });
-
+        // Save session before responding
+        req.session.save((err) => {
+            if (err) {
+                console.error('Session save error:', err);
+                return res.status(500).json({ error: 'Unable to create session' });
+            }
+            return res.json({ success: true, message: 'Logged in successfully', authMethod: 'session' });
+        });
     } catch (error) {
         console.error('Admin login error:', error);
-        res.status(500).json({ error: 'Server error' });
+        res.status(500).json({ error: 'Unable to access dashboard. Please refresh and try again.' });
     }
 });
 
@@ -152,81 +131,4 @@ router.get('/session', (req: Request, res: Response) => {
     }
 });
 
-// Admin setup (first time only)
-router.post('/admin/setup', async (req: Request, res: Response) => {
-    try {
-        const { email, password, name } = req.body;
-
-        // Check if admin already exists
-        const [existingAdmins]: any = await pool.execute(
-            'SELECT * FROM users WHERE role = ?',
-            ['admin']
-        );
-
-        if (existingAdmins.length > 0) {
-            return res.status(400).json({ error: 'Admin account already exists' });
-        }
-
-        // Hash password
-        const hashedPassword = await bcrypt.hash(password, 10);
-
-        // Create admin user
-        await pool.execute(
-            'INSERT INTO users (email, password, role, reference_id, is_active) VALUES (?, ?, ?, ?, ?)',
-            [email.toLowerCase(), hashedPassword, 'admin', 'ADMIN001', true]
-        );
-
-        res.json({ success: true, message: 'Admin account created successfully' });
-
-    } catch (error) {
-        console.error('Admin setup error:', error);
-        res.status(500).json({ error: 'Server error' });
-    }
-});
-
-// Change password
-router.post('/change-password', async (req: Request, res: Response) => {
-    try {
-        if (!req.session.user) {
-            return res.status(401).json({ error: 'Not authenticated' });
-        }
-
-        const { currentPassword, newPassword } = req.body;
-
-        // Get current user
-        const [users]: any = await pool.execute(
-            'SELECT * FROM users WHERE id = ?',
-            [req.session.user.id]
-        );
-
-        if (users.length === 0) {
-            return res.status(404).json({ error: 'User not found' });
-        }
-
-        const user = users[0];
-
-        // Verify current password
-        const validPassword = await bcrypt.compare(currentPassword, user.password);
-        if (!validPassword) {
-            return res.status(401).json({ error: 'Current password is incorrect' });
-        }
-
-        // Hash new password
-        const hashedPassword = await bcrypt.hash(newPassword, 10);
-
-        // Update password
-        await pool.execute(
-            'UPDATE users SET password = ? WHERE id = ?',
-            [hashedPassword, user.id]
-        );
-
-        res.json({ success: true, message: 'Password changed successfully' });
-
-    } catch (error) {
-        console.error('Change password error:', error);
-        res.status(500).json({ error: 'Server error' });
-    }
-});
-
 export default router;
-

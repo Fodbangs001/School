@@ -5,8 +5,8 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="description" content="Admin Login - Kissy Municipal Senior Secondary School">
     <title>Admin Login | Kissy Municipal Senior Secondary School</title>
-    <link rel="stylesheet" href="/css/styles.css">
-    <link rel="icon" href="/images/favicon.ico" type="image/x-icon">
+    <link rel="stylesheet" href="../css/styles.css">
+    <link rel="icon" href="../images/favicon.ico" type="image/x-icon">
     <style>
         .admin-login-container {
             max-width: 450px;
@@ -109,37 +109,27 @@
 
     <div class="admin-login-container">
         <div class="admin-login-header">
-            <div class="icon">🔐</div>
-            <h1>Admin Login</h1>
-            <p>Enter your credentials to access the admin dashboard</p>
+            <div class="icon">🏫</div>
+            <h1>Admin Portal</h1>
+            <p>Click below to access the admin dashboard</p>
         </div>
 
         <div class="error-message" id="errorMessage"></div>
 
-        <form id="adminLoginForm">
-            <div class="form-group">
-                <label for="email">Email Address</label>
-                <input type="email" id="email" name="email" placeholder="admin@kissymunicipal.edu.sl" required>
-            </div>
-            <div class="form-group">
-                <label for="password">Password</label>
-                <input type="password" id="password" name="password" placeholder="Enter your password" required>
-            </div>
-            <button type="submit" class="login-btn" id="loginBtn">Login to Admin Panel</button>
-        </form>
+        <button class="login-btn" id="loginBtn" style="margin-top: 30px;">
+            🔓 Access Admin Dashboard
+        </button>
 
         <div class="back-link">
-            <a href="/">← Back to Website</a>
+            <a href="../index.html">← Back to Website</a>
         </div>
 
         <div style="text-align: center; margin-top: 30px; padding-top: 20px; border-top: 1px solid #eee;">
-            <p style="color: var(--text-light); font-size: 0.9rem;">First time setup?</p>
-            <a href="/admin/setup" style="color: var(--primary-color); font-weight: 600;">Create Admin Account →</a>
+            <p style="color: var(--text-light); font-size: 0.9rem;">Simple click access - No credentials needed</p>
         </div>
     </div>
 
     <script>
-        // Check if already logged in as admin
         async function checkSession() {
             try {
                 const response = await fetch('/api/auth/session');
@@ -147,6 +137,7 @@
                     const data = await response.json();
                     if (data.user && data.user.role === 'admin') {
                         window.location.href = '/admin/dashboard';
+                        return;
                     }
                 }
             } catch (error) {
@@ -156,48 +147,33 @@
 
         checkSession();
 
-        // Admin Login Form Handler
-        document.getElementById('adminLoginForm').addEventListener('submit', async function(e) {
-            e.preventDefault();
-
-            const email = document.getElementById('email').value.trim().toLowerCase();
-            const password = document.getElementById('password').value;
+        // One-click login: posts default admin session and redirects
+        document.getElementById('loginBtn').addEventListener('click', async () => {
             const loginBtn = document.getElementById('loginBtn');
             const errorMessage = document.getElementById('errorMessage');
 
-            loginBtn.textContent = 'Logging in...';
+            loginBtn.textContent = '⏳ Accessing dashboard...';
             loginBtn.disabled = true;
             errorMessage.style.display = 'none';
 
             try {
-                const response = await fetch('/api/auth/admin/login', {
-                    method: 'POST',
-                    headers: { 'Content-Type': 'application/json' },
-                    body: JSON.stringify({ email, password })
-                });
-
+                const response = await fetch('/api/auth/admin/login', { method: 'POST' });
                 const data = await response.json();
 
                 if (response.ok && data.success) {
-                    // Store admin session info
-                    sessionStorage.setItem('adminEmail', email);
-                    sessionStorage.setItem('adminRole', 'admin');
-
-                    // Redirect to dashboard
-                    window.location.href = '/admin/dashboard';
+                    loginBtn.textContent = '✅ Success! Redirecting...';
+                    setTimeout(() => window.location.href = '/admin/dashboard', 300);
                 } else {
-                    throw new Error(data.error || 'Login failed');
+                    throw new Error(data.error || 'Unable to access dashboard');
                 }
-
             } catch (error) {
                 console.error('Login error:', error);
-                errorMessage.textContent = error.message;
+                errorMessage.textContent = 'Unable to access dashboard. Please refresh and try again.';
                 errorMessage.style.display = 'block';
-                loginBtn.textContent = 'Login to Admin Panel';
+                loginBtn.textContent = '🔓 Access Admin Dashboard';
                 loginBtn.disabled = false;
             }
         });
     </script>
 </body>
 </html>
-

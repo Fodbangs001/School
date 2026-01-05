@@ -73,7 +73,7 @@ async function studentLogout() {
     try {
         await auth.signOut();
         sessionStorage.clear();
-        window.location.href = '/student-portal';
+        window.location.href = 'student-portal.html';
     } catch (error) {
         console.error('Logout error:', error);
         throw error;

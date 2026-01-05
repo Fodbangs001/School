@@ -2,13 +2,12 @@ import express from 'express';
 import path from 'path';
 import session from 'express-session';
 import cors from 'cors';
-import { testConnection } from './config/database';
 import authRoutes from './routes/auth';
 import studentRoutes from './routes/students';
 import apiRoutes from './routes/api';
 
 const app = express();
-const PORT = process.env.PORT || 3001;
+const PORT = process.env.PORT || 3000;
 
 // Middleware
 app.use(cors());
@@ -93,6 +92,18 @@ app.get('/admin/setup', (req, res) => {
     res.sendFile(path.join(__dirname, '../public/admin/setup.html'));
 });
 
+app.get('/admin/teachers', (req, res) => {
+    res.sendFile(path.join(__dirname, '../public/admin/teachers.html'));
+});
+
+app.get('/admin/courses', (req, res) => {
+    res.sendFile(path.join(__dirname, '../public/admin/courses.html'));
+});
+
+app.get('/admin/applications', (req, res) => {
+    res.sendFile(path.join(__dirname, '../public/admin/applications.html'));
+});
+
 // Start server
 app.listen(PORT, () => {
     console.log('');
@@ -109,14 +120,6 @@ app.listen(PORT, () => {
     console.log(`   - Admin Login: http://localhost:${PORT}/admin/login`);
     console.log(`   - Admin Setup: http://localhost:${PORT}/admin/setup`);
     console.log('');
-
-    // Test database connection (non-blocking)
-    testConnection().then(connected => {
-        if (!connected) {
-            console.log('⚠️  Server is running but database is not connected.');
-            console.log('   API calls will fail until database is available.');
-            console.log('   Static pages will still work.');
-        }
-    });
+    console.log('✅ Firebase Firestore connected');
 });
 

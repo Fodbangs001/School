@@ -29,26 +29,17 @@ const firebaseConfig = {
 // Initialize Firebase
 const app = (0, app_1.initializeApp)(firebaseConfig);
 exports.app = app;
-// Initialize Firestore
+// Initialize Firestore (for optional real-time data)
 const db = (0, firestore_1.getFirestore)(app);
 exports.db = db;
-// Initialize Auth
+// Initialize Auth (for login/authentication)
 const auth = (0, auth_1.getAuth)(app);
 exports.auth = auth;
 // Collection references
 const collectionsRef = {
-    students: (0, firestore_1.collection)(db, 'students'),
-    teachers: (0, firestore_1.collection)(db, 'teachers'),
     users: (0, firestore_1.collection)(db, 'users'),
-    news: (0, firestore_1.collection)(db, 'news'),
-    events: (0, firestore_1.collection)(db, 'events'),
     announcements: (0, firestore_1.collection)(db, 'announcements'),
-    courses: (0, firestore_1.collection)(db, 'courses'),
-    grades: (0, firestore_1.collection)(db, 'grades'),
-    assignments: (0, firestore_1.collection)(db, 'assignments'),
-    attendance: (0, firestore_1.collection)(db, 'attendance'),
-    contactMessages: (0, firestore_1.collection)(db, 'contactMessages'),
-    admissionApplications: (0, firestore_1.collection)(db, 'admissionApplications'),
-    gallery: (0, firestore_1.collection)(db, 'gallery')
+    news: (0, firestore_1.collection)(db, 'news'),
+    events: (0, firestore_1.collection)(db, 'events')
 };
 exports.collectionsRef = collectionsRef;

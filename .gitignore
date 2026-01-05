@@ -9,3 +9,14 @@ yarn-error.log*
 .pnp.js
 
 .vscode/*
+
+# Environment files (contains secrets)
+.env
+.env.local
+.env.production
+
+# Build output
+/dist
+
+# IDE
+.idea/
